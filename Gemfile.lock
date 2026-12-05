@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/InfiniteLoopEnjoyer/mail_on_rails.git
-  revision: d005397eb4fe810a46ac994d51213a1bfd8784fd
+  revision: ea9887174afb2a7b25c32cab28fd77dce868c194
   branch: main
   specs:
     mail_on_rails (0.1.0)
