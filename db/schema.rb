@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_17_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -183,6 +183,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_17_120000) do
     t.string "requested_by"
     t.datetime "updated_at", null: false
     t.index ["protocol", "processed_at", "expires_at"], name: "index_connection_kicks_on_protocol_pending"
+  end
+
+  create_table "mail_on_rails_country_networks", force: :cascade do |t|
+    t.string "cidr", null: false
+    t.string "country", limit: 2, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["country", "cidr"], name: "index_country_networks_on_country_and_cidr", unique: true
   end
 
   create_table "mail_on_rails_dmarc_aggregate_events", force: :cascade do |t|

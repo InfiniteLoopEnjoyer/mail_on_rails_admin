@@ -37,6 +37,21 @@ class SettingsControllerTest < ActionDispatch::IntegrationTest
     assert_select "p", text: /Currently\s+7\s+\(overridden here\)/
   end
 
+  test "the login country list shows whether its address ranges are loaded" do
+    get settings_url
+    assert_select "input[name='settings[login_allowed_countries]']"
+    assert_select "input[name='settings[login_allowed_networks]']"
+    assert_select "p", text: /Address ranges loaded|No address ranges downloaded/, count: 0
+
+    MailOnRails::Setting.write(:login_allowed_countries, "ca")
+    get settings_url
+    assert_select "p", text: /No address ranges downloaded yet - nothing is refused/
+
+    MailOnRails::CountryNetwork.create!(country: "CA", cidr: "192.0.2.0/24")
+    get settings_url
+    assert_select "p", text: /Enforcing\. Address ranges loaded: CA 1 - refreshed .* ago/
+  end
+
   # -- updates ---------------------------------------------------------------
 
   test "update saves typed values and reports success" do

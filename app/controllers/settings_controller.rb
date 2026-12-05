@@ -29,6 +29,7 @@ class SettingsController < ApplicationController
 
   def show
     @groups = setting_groups
+    @login_country_status = login_country_status
   end
 
   # One category card posts all its fields; blank means "no override".
@@ -80,6 +81,23 @@ class SettingsController < ApplicationController
                 MailOnRails::Settings.provenance(definition.name))
       end
       [ category, rows ]
+    end
+  end
+
+  # What the login_allowed_countries row says under its description: the
+  # restriction only bites once the listed countries' address ranges have
+  # been imported (CountryNetwork), so the page shows whether they have.
+  def login_country_status
+    wanted = MailOnRails::CountryNetwork.wanted_countries
+    return nil if wanted.empty?
+
+    counts = MailOnRails::CountryNetwork.counts.slice(*wanted)
+    if counts.empty?
+      "No address ranges downloaded yet - nothing is refused until the import finishes (it starts on save)."
+    else
+      loaded = wanted.map { |code| "#{code} #{helpers.number_with_delimiter(counts.fetch(code, 0))}" }.join(", ")
+      "Enforcing. Address ranges loaded: #{loaded} - refreshed " \
+        "#{helpers.time_ago_in_words(MailOnRails::CountryNetwork.refreshed_at)} ago."
     end
   end
 

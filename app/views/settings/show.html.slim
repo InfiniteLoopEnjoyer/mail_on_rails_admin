@@ -25,6 +25,8 @@ p.mb-4.text-sm.text-slate-500.dark:text-slate-400
               label.text-sm.font-medium.text-slate-700.dark:text-slate-200 for="settings_#{name}"
                 = settings_field_label(name)
               p.text-xs.text-slate-500.dark:text-slate-400 = row.definition.desc
+              - if name == :login_allowed_countries && @login_country_status
+                p.text-xs.font-medium.text-slate-600.dark:text-slate-300 = @login_country_status
               p.text-xs.text-slate-400.dark:text-slate-500
                 ' Currently
                 code.rounded.bg-slate-100.dark:bg-slate-800.px-1<> = row.effective_display

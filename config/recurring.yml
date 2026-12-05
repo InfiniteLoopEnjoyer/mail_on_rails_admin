@@ -163,6 +163,13 @@ production:
     class: MailOnRails::SpamhausDropRefreshJob
     schedule: every day at 2:37am
 
+  # Keep the address ranges of the login_allowed_countries setting
+  # (CountryNetwork) current. Registrations move slowly; the job is a
+  # no-op without a download while the setting is empty.
+  refresh_country_networks:
+    class: MailOnRails::CountryNetworksRefreshJob
+    schedule: every sunday at 3:11am
+
   # Trash is the only folder with a retention limit (Setting
   # .trash_retention_days, adjustable on /settings); everything else is
   # kept forever.
